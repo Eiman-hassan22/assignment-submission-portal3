@@ -1,6 +1,8 @@
 pipeline {
     agent { label '016-linux' }
-    options { timestamps(); disableConcurrentBuilds() }
+options {
+    disableConcurrentBuilds()
+}
     environment {
         REPORT_RECEIVER_URL = 'http://host.docker.internal:5001/report'
         TEST_EXIT_CODE = '0'
