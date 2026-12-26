@@ -1,147 +1,93 @@
 # Assignment Submission Portal
 
 ## Project Description
+The Assignment Submission Portal is a Flask-based web application. This project demonstrates DevOps practices using Docker, Docker Compose, Jenkins, GitHub, and automated testing.
 
-This project is an Assignment Submission Portal developed for the DevOps lab midterm. It allows students to submit their assignment details through a web application. The student provides their name, registration number, assignment title, and submission URL.
-
-The application validates the required fields and checks that the submission URL is a valid HTTP or HTTPS URL. Valid submissions are saved and displayed on the portal.
-
-## Project Technologies
-
+## Technologies Used
 - Python
 - Flask
 - Pytest
-- GitHub Actions
+- Docker
+- Docker Compose
+- Jenkins
 - GitHub
-- Self-hosted GitHub Actions Runner
+- Docker Hub
 
-## Project Structure
+## 1. Run Using Docker
 
-```text
-assignment-submission-portal/
-│
-├── app.py
-├── receiver.py
-├── make_report.py
-├── requirements.txt
-├── pytest.ini
-├── test-report.json
-├── README.md
-│
-├── tests/
-│   └── test_app.py
-│
-└── .github/
-    └── workflows/
-        └── ci.yml
-```
-
-## How to Run the Application
-
-First install the required packages:
+Build the Docker image:
 
 ```bash
-python -m pip install -r requirements.txt
+docker build -t assignment-portal:latest .
 ```
 
-Then start the Flask application:
+Run the application:
 
 ```bash
-python app.py
+docker run -d -p 5000:5000 --name assignment-portal -v assignment_portal_data:/app/data assignment-portal:latest
 ```
 
-The application runs locally on:
+Open the application at:
 
-```text
-http://127.0.0.1:5000
-```
+http://localhost:5000
 
-Open this address in a web browser to use the Assignment Submission Portal.
+## 2. Run Using Docker Compose
 
-## How to Run Automated Tests
-
-The project contains three automated tests.
-
-Run all tests using:
+Build and start the application:
 
 ```bash
-python -m pytest -v
+docker compose up -d --build
 ```
 
-The tests check:
-
-1. Complete assignment details with a valid URL are accepted and saved.
-2. A missing registration number is rejected.
-3. An invalid submission URL is rejected and not saved.
-
-## Continuous Integration
-
-GitHub Actions is used for continuous integration.
-
-Whenever code is pushed to the `main` branch, the workflow automatically:
-
-1. Checks out the project.
-2. Installs the required dependencies.
-3. Runs the automated tests.
-4. Generates the test report.
-5. Sends the report to the local HTTP receiver.
-6. Fails the pipeline if any automated test fails.
-
-The project uses a self-hosted GitHub Actions runner because the local report receiver needs to be accessible during the pipeline.
-
-## Local Report Receiver
-
-The local HTTP receiver is implemented in `receiver.py`.
-
-Start the receiver using:
+Check running services:
 
 ```bash
-python receiver.py
+docker compose ps
 ```
 
-The receiver listens on:
+Run automated tests:
 
-```text
-http://127.0.0.1:8000
+```bash
+docker compose run --rm test
 ```
 
-The test report is sent automatically to the receiver after the tests execute.
+Stop the services:
 
-The receiver saves the report as:
-
-```text
-test-report.json
+```bash
+docker compose down
 ```
 
-## Test Report
+## 3. Data Persistence
 
-The generated `test-report.json` contains:
+The application uses a named Docker volume to preserve submission data. This allows saved submissions to remain available after containers are stopped and recreated.
 
-- Repository name
-- Branch name
-- Commit SHA
-- Pipeline run ID
-- Execution timestamp
-- Individual test names
-- Test results
-- Failure messages
-- Total tests
-- Passed tests
-- Failed tests
-- Overall status
+## 4. Jenkins CI/CD Pipeline
 
-Both successful and failed pipeline runs are automatically reported.
+Jenkins is integrated with GitHub to automate the application workflow.
 
-## CI Failure Demonstration
+Pipeline stages include:
+- Checkout
+- Verify Docker
+- Build
+- Test
+- Deploy
 
-A defect was intentionally introduced into the application to demonstrate CI failure handling.
+A GitHub webhook is used to trigger Jenkins when code changes are pushed.
 
-The automated tests detected the defect, the GitHub Actions pipeline failed, and the local `test-report.json` was automatically updated with the failed test results.
+## 5. Automated Testing
 
-After fixing the defect, the tests passed again and the GitHub Actions pipeline returned to a successful state.
+Pytest is used to test application functionality. Test results are also published in Jenkins.
 
-Testing Jenkins GitHub Webhook Integration.
-Jenkins automatic webhook test.
+## 6. Docker Hub
+
+The application Docker image is available at:
+
+https://hub.docker.com/repository/docker/emanhassan999/assignment-submission-portal/general
+
+## 7. Docker Health Check
+
+A Docker Health Check is configured to monitor application availability. The container was verified with the healthy status.
+
 ## Conclusion
 
-The project demonstrates an automated DevOps workflow where application testing is integrated with GitHub Actions. Every push can be automatically tested, and the results are automatically sent to a local report receiver and stored as a JSON report.
+This project demonstrates containerization, automated testing, CI/CD integration, deployment, data persistence, image publishing, and application health monitoring.
