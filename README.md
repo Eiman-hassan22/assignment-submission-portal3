@@ -140,6 +140,8 @@ The automated tests detected the defect, the GitHub Actions pipeline failed, and
 
 After fixing the defect, the tests passed again and the GitHub Actions pipeline returned to a successful state.
 
+Testing Jenkins GitHub Webhook Integration.
+
 ## Conclusion
 
 The project demonstrates an automated DevOps workflow where application testing is integrated with GitHub Actions. Every push can be automatically tested, and the results are automatically sent to a local report receiver and stored as a JSON report.
