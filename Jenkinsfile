@@ -4,7 +4,7 @@ options {
     disableConcurrentBuilds()
 }
     environment {
-        REPORT_RECEIVER_URL = 'http://host.docker.internal:5001/report'
+        REPORT_RECEIVER_URL = 'http://host.docker.internal:8000'
         TEST_EXIT_CODE = '0'
     }
     stages {
