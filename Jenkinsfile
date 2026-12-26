@@ -28,7 +28,7 @@ options {
         stage('Archive Artifacts') {
             steps { archiveArtifacts artifacts: 'pytest-report.json,test-report.json', allowEmptyArchive: true, fingerprint: true }
         }
-        stage('Send Report') { steps { sh '.venv/bin/python send_report.py' } }
+        
         stage('Fail Build if Tests Failed') {
             steps { script { if (env.TEST_EXIT_CODE != '0') { error('Build failed because automated tests failed.') } } }
         }
